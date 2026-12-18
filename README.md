@@ -1,9 +1,13 @@
 # 12 次调用都成功，这笔采购能批吗？
 
-[案例源码和复现说明](https://github.com/YoungsGao/AVA/tree/43f3e24bed2e57fb9d774aec6b0c7209295025e8/examples/industry-cases/agent-procurement-reliability) · [AVA #1130](https://github.com/antvis/AVA/issues/1130)
+[案例源码和复现说明](https://github.com/YoungsGao/AVA/tree/27d96c55308d245596a747a9aaa0865be79c87f7/examples/industry-cases/agent-procurement-reliability) · [AVA #1130](https://github.com/antvis/AVA/issues/1130) · [贡献 PR](https://github.com/antvis/AVA/pull/1183)
 
-- [下载离线回放](https://github.com/YoungsGao/AVA/raw/refs/heads/codex/ava-1130-demo/AVA-1130-replay.html)。保存后用浏览器打开，四个视图均可离线交互。
-- [观看带中文字幕的演示](https://github.com/YoungsGao/AVA/raw/refs/heads/codex/ava-1130-demo/AVA-1130.mp4)，时长约 82 秒。
-- [下载可复现的案例包](https://github.com/YoungsGao/AVA/raw/refs/heads/codex/ava-1130-demo/AVA-1130-case.zip)。解压后进入案例目录，使用 Python 3.10+、Node.js 22.13+ 和 npm，执行 python verify.py --install。
+**从一笔重复订单出发，追到 10 次漏判。** 按上游仿真规则还原市场，发现其中 5 次在批准时仍选对了供应商。
 
-数据来自 Fahad Hafeez (2026) 的 [Agent Recovery Bench](https://huggingface.co/datasets/fahadhafeezofficial/agent-recovery-bench)，保留全部 384 条采购仿真记录的分析字段。脚本智能体的受控实验结果不能代表真实生产故障率。[数据许可全文](ARB-LICENSE)
+- [观看 111 秒演示](https://github.com/YoungsGao/AVA/raw/refs/heads/codex/ava-1130-demo/AVA-1130.mp4)。中文解说与字幕，使用 [MeloTTS](https://github.com/myshell-ai/MeloTTS) 和 [sherpa-onnx](https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html) 本地合成语音。
+- [下载离线回放](https://github.com/YoungsGao/AVA/raw/refs/heads/codex/ava-1130-demo/AVA-1130-replay.html)。保存为 HTML，用浏览器打开。在「价格轨迹」切换审批前和验收，再到「策略对照」改计分时点。在「压力测试」试试批准后才变价。
+- [下载案例包](https://github.com/YoungsGao/AVA/raw/refs/heads/codex/ava-1130-demo/AVA-1130-case.zip)。解压后进入案例目录，用 Python 3.10+、Node.js 22.13+ 与 npm 运行 `python verify.py --install`，可从头核验 10 条查询的 263 行结果。无需模型密钥。
+
+![两次报价相同、验收相反的采购](https://raw.githubusercontent.com/YoungsGao/AVA/27d96c55308d245596a747a9aaa0865be79c87f7/examples/industry-cases/agent-procurement-reliability/preview.png)
+
+数据与调价机制来自 Fahad Hafeez (2026) 的 [Agent Recovery Bench](https://huggingface.co/datasets/fahadhafeezofficial/agent-recovery-bench)。保留全部 384 条采购仿真记录的分析字段及 12 份初始市场配置。受控实验不代表真实生产故障率。[上游 MIT 许可](ARB-LICENSE) · [来源和加工说明](https://github.com/YoungsGao/AVA/tree/27d96c55308d245596a747a9aaa0865be79c87f7/examples/industry-cases/agent-procurement-reliability/DATA.md)
